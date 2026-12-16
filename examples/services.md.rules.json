@@ -1,0 +1,36 @@
+{
+  "sha256": "2b4ec58a3c4da51c5397af68707edf56e39658d2cf2d88b765a87897c35de72c",
+  "policy": [
+    4,
+    5,
+    6
+  ],
+  "restrictions": [
+    "no AI",
+    "human only",
+    "do not use AI"
+  ],
+  "approval": [
+    "delivery",
+    "approval",
+    "permissions"
+  ],
+  "topics": [
+    {
+      "name": "Illustrated map",
+      "terms": [
+        "map",
+        "maps",
+        "cartography"
+      ],
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}

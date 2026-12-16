@@ -1,5 +1,13 @@
 # Omni Trim releases
 
+## v0.3.0 · Reviewed playbooks
+
+- Keep prices and exclusions together with hash-checked source groups.
+- Route permission, delivery, conflicting and restricted requests to review. Never quote from an optional local model suggestion.
+- Add a production and QA handoff to the primary agent and document human approval in the skill.
+- Preserve plain phrases like “basic materials” while masking Basic credentials.
+- Include a synthetic map-service example. No customer files or account configuration are required.
+
 ## v0.2.0 · Public beta
 
 First public release. The private prototype used a fixed installation path and required a Linux service for semantic retrieval.

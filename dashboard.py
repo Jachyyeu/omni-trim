@@ -33,7 +33,7 @@ h1{{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:.3em 0}}
 small,strong{{color:#79e7c7;letter-spacing:.08em}}section{{padding:22px;border:1px solid #33505b;border-radius:14px;background:#152731;margin:24px 0;overflow:auto}}
 table{{width:100%;text-align:right;border-collapse:collapse}}th,td{{padding:.5em;border-bottom:1px solid #33505b}}th:first-child{{text-align:left}}pre{{font:14px/1.8 monospace}}p{{color:#b3c9cf}}
 </style>
-<small>OMNI TRIM / 0.2 · {time.strftime("%Y-%m-%d %H:%M")}</small>
+<small>OMNI TRIM / 0.3 · {time.strftime("%Y-%m-%d %H:%M")}</small>
 <h1>Local usage</h1><p>Last 10,000 recorded calls. Rebuild the report to refresh.</p>
 <section>{html.escape(engine.dashboard()).replace(chr(10), "<br>")}</section>
 <h2>By retrieval method</h2><section><table><tr><th>Method</th><th>Calls</th><th>Cached</th><th>Est. in</th><th>Est. out</th><th>Mean ms</th></tr>{rows}</table></section>

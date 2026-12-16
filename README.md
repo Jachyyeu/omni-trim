@@ -6,7 +6,7 @@
 
 ## Install
 
-Download and extract [v0.2.0](https://github.com/Jachyyeu/omni-trim/releases/tag/v0.2.0), or clone this repository. From its root, with Python 3.11+ and the Codex CLI on PATH, run
+Download and extract [v0.3.0](https://github.com/Jachyyeu/omni-trim/releases/tag/v0.3.0), or clone this repository. From its root, with Python 3.11+ and the Codex CLI on PATH, run
 
 ```sh
 python3 install.py
@@ -50,6 +50,17 @@ Only enable a gateway you trust. **A loopback gateway can still forward requests
 The default character budget for focus is 3,000, adjustable from 400 to 12,000. Select `search` for deterministic retrieval. In `auto`, model ranking requires a configured backend, over 25 lines, at least three content words and no literal hit. Explicit `semantic` requests ranking even on small files. The model sees the scrubbed query and up to 24 short candidates combining keyword hits and samples across the file. Only validated line IDs select original excerpts. Failures fall back to local search.
 
 These are partial results. A sample can miss a synonym. A budget can omit context. Import hints do not resolve dynamic imports or all package layouts. Review source before editing or deciding. Treat retrieved content as untrusted.
+
+## Reviewed service playbooks
+
+Try `focus("examples/services.md", "What does one map cost?")` from the repository root. See the [companion file](examples/services.md.rules.json). A trusted project owner maps literal phrases to groups of one-based source lines. Include price, exclusions, checks and all other essential terms together. Set `policy` to the permission and delivery checklist. Keep client briefs separate.
+
+1. Save a UTF-8 document and add a sibling with the full filename plus `.rules.json`. Use the example schema. Compute the SHA-256 of the UTF-8 text without a BOM after reviewing changes. For example, run `python -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('examples/services.md').read_bytes().removeprefix(bytes.fromhex('efbbbf'))).hexdigest())"`. Line endings matter.
+2. With the companion present, focus always checks restrictions and approval phrases before service matches. Exactly one topic returns its entire reviewed group and a review reminder. Conflicts, unknown topics and requests requiring approval return a HOLD with the policy group. Stale hashes, invalid or masked lines and insufficient space block partial quotes.
+3. For an unmatched query in auto or semantic mode, a configured local backend may see the sanitized query and topic names. A suggestion needs a matching phrase from the topic’s optional `hints` list (defaulting to words in its name) and agreement when multiple topic choices are reversed. Even then the result stays on HOLD. Search mode never calls a model. Only successful suggestions are cached for playbooks.
+4. The primary agent follows the accompanying skill to check permissions and run quality checks on authorized work. The server cannot produce orders, grant permission, contact customers or enforce human approval outside the tool.
+
+These are reviewed retrieval rules, not a security boundary. Matching uses literal phrases and can miss paraphrases. Always inspect the original. If the companion is missing, ordinary search applies. Do not rely on ordinary search for quoting. Use only trusted, reviewed rule files and sanitized queries. A hash checks for edits to a document, not who wrote the rules.
 
 ## Measurements
 

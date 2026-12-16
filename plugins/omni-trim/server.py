@@ -12,6 +12,7 @@ from mcp.server.fastmcp import FastMCP
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine as e  # noqa: E402
+import playbook  # noqa: E402
 
 app = FastMCP("omni-trim")
 Mode = Literal["auto", "search", "semantic"]
@@ -20,7 +21,11 @@ Mode = Literal["auto", "search", "semantic"]
 @app.tool()
 def focus(path: str, query: str, mode: Mode = "auto", budget: int = 3000) -> str:
     """Find numbered excerpts in a project-relative UTF-8 file. Budget 400–12000 characters."""
-    return e.focus_text(e.read(path), query, mode, budget)
+    source = e.read(path)
+    rules = Path(path + ".rules.json")
+    if rules.exists() or rules.is_symlink():
+        return playbook.answer(source, e.read(rules), query, mode, budget)
+    return e.focus_text(source, query, mode, budget)
 
 
 @app.tool()
