@@ -1,0 +1,1 @@
+{"name":"omni-trim-local","interface":{"displayName":"Omni Trim"},"plugins":[{"name":"omni-trim","source":{"source":"local","path":"./plugins/omni-trim"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}
